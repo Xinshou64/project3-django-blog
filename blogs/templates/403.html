@@ -1,0 +1,10 @@
+{% extends 'blogs/base.html' %}
+{% block title %}无权编辑{% endblock %}
+{% block content %}
+<section class="page small">
+  <div class="eyebrow">403 Forbidden</div>
+  <h1>无权编辑这篇文章</h1>
+  <p>当前账号为 {{ user.username }}。只有文章作者可以编辑，原文未被修改。</p>
+  <a class="link" href="{% url 'blogs:home' %}">返回首页 <span>→</span></a>
+</section>
+{% endblock %}

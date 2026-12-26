@@ -1,0 +1,10 @@
+{% extends 'blogs/base.html' %}
+{% block title %}编辑文章{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="eyebrow">Edit post</div>
+  <h1>编辑文章</h1>
+  {% url 'blogs:detail' post.pk as cancel %}
+  {% include 'blogs/form.html' with button="保存修改" %}
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}首页{% endblock %} · {{ profile.site }}</title>
+  <link rel="icon" href="{% static 'blogs/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+</head>
+<body id="top">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{% url 'blogs:home' %}"><img src="{% static 'blogs/logo.svg' %}" width="43" height="43" alt="">{{ profile.site }}</a>
+    {% with here=request.resolver_match.url_name %}
+    <nav>
+      <a href="{% url 'blogs:home' %}" {% if here == 'home' or here == 'detail' %}aria-current="page"{% endif %}>首页</a>
+      <a href="{% url 'blogs:archive' %}" {% if here == 'archive' %}aria-current="page"{% endif %}>归档</a>
+      <a href="{% url 'blogs:about' %}" {% if here == 'about' %}aria-current="page"{% endif %}>关于我</a>
+    </nav>
+    {% endwith %}
+    <div class="actions">
+      <a class="search-icon" href="{% url 'blogs:archive' %}#search" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
+      {% if user.is_authenticated %}
+        <span class="username">{{ user.get_full_name|default:user.username }}</span>
+        <a class="btn" href="{% url 'blogs:new_post' %}">写文章</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout">退出</button></form>
+      {% else %}
+        <a class="btn" href="{% url 'login' %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 7 0 0 1 16 0v1"/></svg>登录</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap"><span>© {% now "Y" %} {{ profile.name }} · {{ profile.site }}</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

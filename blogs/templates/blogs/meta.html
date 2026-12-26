@@ -1,0 +1,4 @@
+<div class="meta">
+  <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y 年 n 月 j 日" }}</time>
+  <i></i>{{ post.owner.get_full_name|default:post.owner.username }}
+</div>

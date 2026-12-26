@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+{% block title %}文章归档{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="eyebrow">Archive</div>
+  <h1>文章归档</h1>
+  <form class="line search" role="search" method="get">
+    <input id="search" type="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文" name="q" value="{{ query }}">
+    <button class="btn">搜索</button>
+  </form>
+  {% if query %}<div class="line"><span>找到 {{ posts|length }} 篇文章</span><a href="{% url 'blogs:archive' %}">清除搜索 ×</a></div>{% endif %}
+  {% for post in posts %}
+    {% ifchanged post.date_added.year %}<h2 class="year">{{ post.date_added|date:"Y" }}</h2>{% endifchanged %}
+    <a class="entry" href="{% url 'blogs:detail' post.pk %}"><time>{{ post.date_added|date:"m / d" }}</time><strong>{{ post.title }}</strong><span>↗</span></a>
+  {% empty %}<p class="empty">{% if query %}没有匹配的文章，换个关键词试试。{% else %}还没有文章。{% endif %}</p>{% endfor %}
+</section>
+{% endblock %}

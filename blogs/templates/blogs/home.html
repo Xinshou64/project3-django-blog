@@ -1,0 +1,33 @@
+{% extends 'blogs/base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="intro">
+    <div class="eyebrow">Personal Blog</div>
+    <h1>你好，我是{{ profile.name }}<em>。</em></h1>
+    <p>{{ profile.bio }}<br>{{ profile.topics }}</p>
+    <a class="link" href="{% url 'blogs:about' %}">更多关于我 <span>→</span></a>
+  </div>
+</section>
+<section class="feed">
+  <div class="section-head">
+    <h2>最新文章</h2>
+    <a href="{% url 'blogs:archive' %}" class="link">全部归档 <span>→</span></a>
+  </div>
+  {% for post in posts %}
+    <article>
+      <a class="row" href="{% url 'blogs:detail' post.pk %}">
+        <img class="thumb" src="{% static 'blogs/' %}{{ post.cover }}.svg" alt="">
+        <div class="summary">
+          {% include 'blogs/meta.html' %}
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt|truncatechars:96 }}</p>
+        </div>
+        <span class="go">↗</span>
+      </a>
+    </article>
+  {% empty %}
+    <p class="empty">还没有文章。{% if user.is_authenticated %}<a href="{% url 'blogs:new_post' %}">写第一篇 →</a>{% endif %}</p>
+  {% endfor %}
+</section>
+{% endblock %}

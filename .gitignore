@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.local-key
+*.sqlite3*
+.vscode/
+.idea/
+.DS_Store
+
+/本地演示账号.txt
+/Project3-source.zip
+/验收截图/

@@ -1,0 +1,99 @@
+:root{--ink:#183a39;--muted:#637371;--accent:#df6538;--line:#e4e7df;--paper:#fffefb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;padding:0;background:none}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+a,button{transition:color .2s,background .2s}
+a:hover,button:hover,.row:hover h3{color:#b34b25}
+:focus-visible{outline:3px solid #e99767;outline-offset:4px}
+.wrap{width:min(1080px,88%);margin-inline:auto}
+.bar,.actions,.brand,nav,.btn,.line,.link,.section-head,.meta,footer,.entry{display:flex;align-items:center}
+.bar{min-height:94px;gap:62px}
+.brand{font-size:25px;font-weight:800;gap:9px;letter-spacing:2px}
+nav{gap:36px}
+nav a{position:relative;color:#526260;font-size:15px;padding:9px 0}
+nav a[aria-current]{font-weight:700;color:var(--ink)}
+nav a[aria-current]::after{content:"";position:absolute;height:3px;border-radius:4px;background:var(--accent);bottom:0;left:17%;right:17%}
+.actions{margin-left:auto;gap:20px;font-size:14px}
+.username{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.search-icon{padding:8px}
+.btn{justify-content:center;gap:8px;background:var(--ink);color:white;border-radius:24px;white-space:nowrap;min-height:40px;font-size:14px;font-weight:600;padding:7px 21px}
+.btn svg{width:17px}
+.btn:hover{background:#28615a;color:white}
+.hero,.landscape{background:#f7f3e8 url(coast.svg) no-repeat right center/cover;border-radius:22px;overflow:hidden}
+.hero{display:flex;align-items:center;min-height:320px;aspect-ratio:1120/336}
+.intro{padding:34px 5.3%;width:100%}
+.eyebrow{display:flex;align-items:center;gap:12px;font:700 12px/1.4 "Segoe UI",sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#965035}
+.eyebrow:before{content:"";width:29px;height:2px;background:var(--accent)}
+h1{font-size:clamp(32px,3.6vw,46px);line-height:1.35;letter-spacing:-1px;margin:14px 0 13px}
+em{font-style:normal;color:var(--accent)}
+.intro p{font-size:16px;line-height:1.95;color:#415755}
+.link{width:fit-content;gap:10px;font-size:14px;font-weight:600}
+.link span{font:21px/1 Arial}
+.intro .link,.page .link{margin-top:24px}
+.feed{margin-top:42px}
+.section-head,footer,.line{justify-content:space-between;gap:16px}
+.section-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;letter-spacing:1px}
+.section-head .link{color:#546866;font-weight:400}
+.section-head .link:hover{color:var(--accent)}
+.row{padding:24px 0;display:grid;grid-template-columns:218px minmax(0,1fr) 40px;align-items:center;gap:32px;color:inherit}
+article + article{border-top:1px solid var(--line)}
+.thumb{display:block;width:100%;aspect-ratio:12/7;object-fit:cover;border-radius:13px}
+.meta{font-size:13px;gap:12px;color:var(--muted);overflow-wrap:anywhere}
+.meta i{background:#d57449;border-radius:50%;width:4px;height:4px}
+h3{font-size:22px;line-height:1.5;margin:7px 0;color:var(--ink)}
+.summary p{font-size:15px;color:#596b6a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.go{font:23px/40px "Segoe UI Symbol",sans-serif;text-align:center;display:block;border-radius:50%;background:#f3f5f0}
+.row:hover .go{background:#fae8d7}
+footer.wrap{margin-top:54px;padding:26px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.page{max-width:740px;margin:46px auto 0}
+.page h1{font-size:36px;margin:22px 0 16px}
+.page p,.line{color:#556966}
+.line{font-size:15px}
+.prose{padding-top:24px}
+.prose p{color:#233e3c;font-size:17px;line-height:2.1;margin-bottom:1.3em;white-space:pre-wrap}
+.landscape{height:225px;margin:28px 0 8px}
+.small{max-width:430px;margin:7vh auto}
+.small .btn{width:100%;margin-top:32px;height:46px}
+.editor p{margin:18px 0}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:7px;color:var(--ink)}
+input,textarea{display:block;width:100%;border:1px solid #cdd7d1;border-radius:10px;background:#fff;padding:12px 15px}
+textarea{resize:vertical;line-height:1.85}
+.errorlist{padding:0;color:#b34024;list-style:none}
+.search{margin:32px 0 22px}
+.year{margin:36px 0 8px;font:600 23px Georgia,serif}
+.entry{border-bottom:1px solid var(--line);padding:17px 0;gap:26px;overflow-wrap:anywhere}
+.entry time{white-space:nowrap;font-size:14px;color:var(--muted)}
+.entry span{margin-left:auto}
+.empty{padding:32px 0}
+@media(max-width:1050px){
+ .wrap{width:92%}.hero{background-position:74% center}
+ .intro{background:linear-gradient(90deg,#f7f3e8 30%,transparent 69%);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ .bar{gap:34px}nav{gap:24px}.actions{gap:12px}
+}
+@media(max-width:820px){
+ .hero{background-position:84% center}.intro{background:linear-gradient(90deg,#f7f3e8 30%,#f7f3e8dd 46%,transparent 74%)}
+ .intro p{font-size:14px}.row{grid-template-columns:170px minmax(0,1fr);gap:20px}.go,.username{display:none}
+ h3{font-size:19px}
+}
+@media(max-width:670px){
+ .wrap{width:90%}.bar{gap:6px;min-height:0;flex-wrap:wrap;padding:15px 0 18px}
+ .brand{font-size:21px;gap:6px}.brand img{width:35px;height:35px}
+ nav{order:3;width:100%;justify-content:center;gap:42px}
+ nav a{font-size:14px}.btn{min-height:36px;padding:6px 16px}
+ .hero{aspect-ratio:auto;min-height:392px;background-position:right bottom;background-size:auto 212px;border-radius:16px}
+ .intro{padding:26px 6% 190px;justify-content:flex-start;background:linear-gradient(#f7f3e8 0%,#f7f3e8 calc(100% - 212px),transparent calc(100% - 115px))}
+ .intro h1{font-size:clamp(25px,7vw,32px);margin:10px 0}
+ .intro p{font-size:clamp(12px,3.4vw,15px)}.intro .link{margin-top:15px;font-size:13px}
+ .eyebrow{font-size:10px}.feed{margin-top:28px}h2{font-size:20px}.section-head{padding-bottom:10px}
+ .row{grid-template-columns:29% minmax(0,1fr);gap:14px;padding:18px 0}
+ .thumb{aspect-ratio:1;border-radius:10px}.meta{font-size:11px;gap:7px}
+ h3{font-size:16px;margin:4px 0}.summary p{font-size:13px;-webkit-line-clamp:1}
+ .page{margin-top:20px}.page h1{font-size:27px}.prose p{font-size:16px}
+ .landscape{height:170px}.entry{gap:15px}
+}

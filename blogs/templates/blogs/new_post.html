@@ -1,0 +1,10 @@
+{% extends 'blogs/base.html' %}
+{% block title %}写文章{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="eyebrow">New post</div>
+  <h1>写文章</h1>
+  {% url 'blogs:home' as cancel %}
+  {% include 'blogs/form.html' with button="发布文章" %}
+</section>
+{% endblock %}

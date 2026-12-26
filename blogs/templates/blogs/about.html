@@ -1,0 +1,12 @@
+{% extends 'blogs/base.html' %}
+{% block title %}关于我{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="eyebrow">About me</div>
+  <h1>我是{{ profile.name }}<em>。</em></h1>
+  <p>{{ profile.bio }}</p>
+  <div class="landscape"></div>
+  <div class="prose">{% for paragraph in profile.about %}<p>{{ paragraph }}</p>{% endfor %}</div>
+  <a class="link" href="{% url 'blogs:archive' %}">去看文章 <span>→</span></a>
+</section>
+{% endblock %}

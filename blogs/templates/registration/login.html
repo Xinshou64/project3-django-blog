@@ -1,0 +1,15 @@
+{% extends 'blogs/base.html' %}
+{% block title %}登录{% endblock %}
+{% block content %}
+<section class="page small">
+  <div class="eyebrow">Sign in</div>
+  <h1>欢迎回来</h1>
+  <p>登录后可以发文和修改自己的文章。</p>
+  <form method="post" class="editor">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn">登录</button>
+  </form>
+</section>
+{% endblock %}
